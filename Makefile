@@ -14,9 +14,13 @@ ifeq ($(strip $(DEVKITARM)),)
 $(error "Please set DEVKITARM in your environment.")
 endif
 
+CC          := arm-none-eabi-gcc
+CXX         := arm-none-eabi-g++
+LD          := arm-none-eabi-g++
+
 include $(DEVKITARM)/3ds_rules
 
-ARCH        := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
+ARCH        := -march=armv6k -mtune=mpcore -mfloat-abi=hard 
 CFLAGS      := -g -Wall -O2 -mword-relocations $(ARCH)
 CFLAGS      += $(INCLUDE) -D__3DS__
 CXXFLAGS    := $(CFLAGS) -fno-rtti -fno-exceptions
